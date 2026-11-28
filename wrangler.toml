@@ -20,9 +20,7 @@ class_name = "ConversationDO"
 tag = "v1"
 new_classes = ["ConversationDO"]
 
-[
-vars
-]
+[vars]
 MODEL = "@cf/meta/llama-3.3-70b-instruct"
 
 
