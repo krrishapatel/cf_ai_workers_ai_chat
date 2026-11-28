@@ -1,11 +1,8 @@
-An AI-powered chat application built on Cloudflare Workers, Workers AI (Llama 3.3), Durable Objects for memory, and Pages for a minimal UI. It demonstrates:
+# cf_ai_workers_ai_chat
 
-- LLM inference via Workers AI
-- Server-side workflow/coordination in a Worker
-- Persistent memory/state in a Durable Object
-- Chat UI via Cloudflare Pages
+A chat app on Cloudflare. A Worker takes chat messages, keeps each session's history in a Durable Object, and gets replies from Llama 3.3 on Workers AI. A static page served by Pages is the UI.
 
-Quick start
+## Quick start
 
 1) Prerequisites
 - Node.js 18+
@@ -27,14 +24,14 @@ Then open the printed localhost URL. The Pages static files serve the chat, and 
 wrangler deploy
 ```
 
-Architecture
+## Architecture
 
 - Worker routes API requests at `/api/chat`.
 - Durable Object `ConversationDO` stores per-session conversation state.
 - Worker calls Workers AI `@cf/meta/llama-3.3-70b-instruct` for responses.
 - Pages serves `/public` with a minimal chat UI using fetch to the Worker endpoint.
 
-Project structure
+## Project structure
 
 ```
 wrangler.toml
@@ -47,18 +44,18 @@ PROMPTS.md
 README.md
 ```
 
-Environment and bindings
+## Environment and bindings
 
 - AI: Workers AI binding named `AI`
 - Durable Object: `ConversationDO`
 
-Endpoints
+## Endpoints
 
 - POST `/api/chat`
   - body: `{ "sessionId": string, "message": string }`
   - response: `{ "reply": string, "messages": Array<{role: string, content: string}> }`
 
-Sample curl
+## Sample curl
 
 ```bash
 curl -sX POST "$WORKER_URL/api/chat" \
