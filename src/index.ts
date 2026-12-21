@@ -1,4 +1,5 @@
 import { ConversationDO } from './conversation-do';
+export { ConversationDO };
 
 export interface Env {
   AI: Ai;
